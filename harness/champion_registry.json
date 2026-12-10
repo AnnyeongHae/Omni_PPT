@@ -5,11 +5,12 @@
   "upstream_ssot_policy": "dynamic_federation_only",
   "source_root": "src/omni_ppt",
   "active_champion": {
-    "version": "0.1.0",
-    "codename": "Zero-Token Gate Bootstrap & STE100 Foundation",
+    "version": "0.2.0",
+    "codename": "Phase 1 — 12-Dim Capability Profiler, Surgical OOXML Patcher, Claim Ledger & Windows COM PDF Gate",
     "promoted_at": "2026-12-10",
-    "ste100_score": 26,
+    "ste100_score": 52,
     "omnippt_bench_score_0_80": 80.0,
+    "native_capability_utilization_pct": 100.0,
     "mutation_recall_pct": 100.0,
     "zero_token_gate_ratio_pct": 100.0
   },

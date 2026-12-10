@@ -8,7 +8,10 @@ import sys
 from pathlib import Path
 
 from omni_ppt.bench.runner import run_mutation_suite
+from omni_ppt.gates.capability_profiler import profile_capabilities
 from omni_ppt.gates.zero_token_gate import evaluate_pptx
+from omni_ppt.ooxml.native_showcase_builder import build_showcase_deck
+from omni_ppt.ooxml.surgical_patcher import surgical_patch_pptx
 
 
 def _find_registry() -> Path:
@@ -28,6 +31,17 @@ def main(argv: list[str] | None = None) -> int:
     p_verify.add_argument("pptx", help="Path to target .pptx file")
     p_verify.add_argument("--audience", default="executive", choices=["senior", "executive", "technical"])
 
+    p_prof = sub.add_parser("profile", help="Quantify 12-dimension native PowerPoint capability utilization (%)")
+    p_prof.add_argument("pptx", help="Path to target .pptx file")
+
+    p_show = sub.add_parser("showcase", help="Generate the 6-slide Native Capabilities Showcase .pptx (0-token)")
+    p_show.add_argument("--out", default="examples/Omni_PPT_v0.2.0_Capabilities_Showcase.pptx")
+
+    p_patch = sub.add_parser("patch", help="Surgically patch text or a:ea font inside an existing .pptx (0-token)")
+    p_patch.add_argument("input_pptx")
+    p_patch.add_argument("output_pptx")
+    p_patch.add_argument("--ea-font", default=None)
+
     sub.add_parser("bench", help="Run OmniPPT-Bench Zero-Token Mutation & Baseline Suite")
     sub.add_parser("champion", help="Show active Champion version and STE100 promotion roadmap")
 
@@ -37,6 +51,19 @@ def main(argv: list[str] | None = None) -> int:
         report = evaluate_pptx(args.pptx, audience=args.audience)
         print(json.dumps(report.to_dict(), ensure_ascii=False, indent=2))
         return 0 if report.passed else 1
+
+    if args.cmd == "profile":
+        print(json.dumps(profile_capabilities(args.pptx), ensure_ascii=False, indent=2))
+        return 0
+
+    if args.cmd == "showcase":
+        print(json.dumps(build_showcase_deck(args.out), ensure_ascii=False, indent=2))
+        return 0
+
+    if args.cmd == "patch":
+        res = surgical_patch_pptx(args.input_pptx, args.output_pptx, enforce_ea_font=args.ea_font)
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
 
     if args.cmd == "bench":
         res = run_mutation_suite()
