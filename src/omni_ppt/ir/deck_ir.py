@@ -29,6 +29,7 @@ VALID_BLOCK_TYPES = {
     "chart",
     "mermaid_flow",
     "two_col_bullets",
+    "editorial_split",
     "cta_banner",
 }
 

@@ -37,20 +37,30 @@ class SlideDAGCache:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.path.write_text(json.dumps(self.state, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    def plan_rebuild(self, ir: dict[str, Any]) -> dict[str, Any]:
+    def plan_rebuild(self, ir: dict[str, Any], compiler_version: str = "1.1.0") -> dict[str, Any]:
         claims_map = {str(c["claim_id"]): c for c in ir.get("claims", [])}
         cached_slides = self.state.get("slides", {})
+        slides_list = ir.get("slides", [])
+        total_count = len(slides_list)
+        meta_theme = ir.get("meta", {}).get("theme", "default")
 
         hits: list[str] = []
         invalidated: list[str] = []
         new_hashes: dict[str, dict[str, Any]] = {}
 
-        for sl in ir.get("slides", []):
+        for idx, sl in enumerate(slides_list, start=1):
             sid = str(sl["slide_id"])
             ref_claims = extract_referenced_claims(sl)
             dep_claims = {cid: claims_map.get(cid) for cid in ref_claims}
-            composite_hash = _sha256({"slide": sl, "claims": dep_claims})
-            new_hashes[sid] = {"hash": composite_hash, "referenced_claims": ref_claims}
+            composite_hash = _sha256({
+                "slide": sl,
+                "claims": dep_claims,
+                "slide_index": idx,
+                "total_slides": total_count,
+                "theme": meta_theme,
+                "compiler_version": compiler_version,
+            })
+            new_hashes[sid] = {"hash": composite_hash, "referenced_claims": ref_claims, "slide_index": idx}
 
             prev = cached_slides.get(sid)
             if prev and prev.get("hash") == composite_hash:

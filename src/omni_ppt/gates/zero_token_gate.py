@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import io
 import os
 import re
 import time
@@ -15,7 +16,9 @@ from pptx import Presentation
 
 NS_A = "http://schemas.openxmlformats.org/drawingml/2006/main"
 NS_P = "http://schemas.openxmlformats.org/presentationml/2006/main"
+NS_C = "http://schemas.openxmlformats.org/drawingml/2006/chart"
 NS_R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+NS_X = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 HANGUL_RE = re.compile(r"[\uac00-\ud7a3]")
 
 AUDIENCE_PROFILES: dict[str, dict[str, Any]] = {
@@ -110,7 +113,76 @@ def _check_l1_package_integrity(pptx_path: Path, defects: list[Defect]) -> float
     except zipfile.BadZipFile:
         defects.append(Defect("L1", "BAD_ZIP", "critical", None, "Invalid PPTX zip archive"))
         return 0.0
+    score -= _check_chart_xlsx_consistency(pptx_path, defects)
     return max(0.0, score)
+
+
+def _check_chart_xlsx_consistency(pptx_path: Path, defects: list[Defect]) -> float:
+    """Verify chart XML cached numeric values match embedded .xlsx cells (catches 999 vs 18 drift)."""
+    penalty = 0.0
+    cell_ref_re = re.compile(r"!(?:\$?)([A-Z]+)(?:\$?)(\d+):(?:\$?)([A-Z]+)(?:\$?)(\d+)")
+    with zipfile.ZipFile(pptx_path, "r") as zf:
+        names = set(zf.namelist())
+        for cname in sorted(n for n in names if n.startswith("ppt/charts/chart") and n.endswith(".xml")):
+            croot = etree.fromstring(zf.read(cname))
+            rels_name = f"ppt/charts/_rels/{Path(cname).name}.rels"
+            if rels_name not in names:
+                continue
+            rroot = etree.fromstring(zf.read(rels_name))
+            xlsx_path = None
+            for rel in rroot:
+                tgt = rel.get("Target", "")
+                if tgt.endswith(".xlsx"):
+                    resolved = os.path.normpath(str(Path("ppt/charts") / tgt)).replace("\\", "/")
+                    if resolved in names:
+                        xlsx_path = resolved
+                        break
+            if not xlsx_path:
+                continue
+            with zipfile.ZipFile(io.BytesIO(zf.read(xlsx_path)), "r") as xzf:
+                if "xl/worksheets/sheet1.xml" not in xzf.namelist():
+                    continue
+                sroot = etree.fromstring(xzf.read("xl/worksheets/sheet1.xml"))
+            sheet_vals: dict[str, str] = {}
+            for c_el in sroot.findall(f".//{{{NS_X}}}c"):
+                ref = c_el.get("r")
+                v_el = c_el.find(f"{{{NS_X}}}v")
+                if ref and v_el is not None and v_el.text is not None:
+                    sheet_vals[ref] = v_el.text.strip()
+
+            for ser in croot.findall(f".//{{{NS_C}}}ser"):
+                f_el = ser.find(f".//{{{NS_C}}}val//{{{NS_C}}}numRef/{{{NS_C}}}f")
+                if f_el is None or not f_el.text:
+                    continue
+                m = cell_ref_re.search(f_el.text)
+                if not m:
+                    continue
+                col1, r1, col2, r2 = m.group(1), int(m.group(2)), m.group(3), int(m.group(4))
+                if col1 != col2:
+                    continue
+                pts = ser.findall(f".//{{{NS_C}}}val//{{{NS_C}}}numCache/{{{NS_C}}}pt")
+                for pt in pts:
+                    idx = int(pt.get("idx", "0"))
+                    v_el = pt.find(f"{{{NS_C}}}v")
+                    if v_el is None or v_el.text is None:
+                        continue
+                    cell_addr = f"{col1}{r1 + idx}"
+                    if cell_addr in sheet_vals:
+                        try:
+                            if abs(float(v_el.text) - float(sheet_vals[cell_addr])) > 1e-6:
+                                defects.append(
+                                    Defect(
+                                        "L1",
+                                        "CHART_XLSX_MISMATCH",
+                                        "critical",
+                                        None,
+                                        f"{cname} cache={v_el.text} != {xlsx_path} {cell_addr}={sheet_vals[cell_addr]}",
+                                    )
+                                )
+                                penalty += 10.0
+                        except ValueError:
+                            pass
+    return penalty
 
 
 def _iou(a: tuple[int, int, int, int], b: tuple[int, int, int, int]) -> float:

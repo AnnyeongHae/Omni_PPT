@@ -40,13 +40,13 @@ def run_full_20_suite(ir_yaml_path: str | Path = "examples/omni_ppt_v0.3_ir.yaml
         build_showcase_deck(show_p)
         g_a1 = evaluate_pptx(show_p, audience="technical")
         p_a1 = profile_capabilities(show_p)
-        rec("A1_showcase_6slide", "A", g_a1.passed and p_a1["overall_capability_utilization_pct"] == 100.0, f"gate={g_a1.total_score_0_80}/80, cap={p_a1['overall_capability_utilization_pct']}%")
+        rec("A1_showcase_6slide", "A", g_a1.passed and p_a1["overall_capability_utilization_pct"] >= 95.0, f"gate={g_a1.total_score_0_80}/80, cap={p_a1['overall_capability_utilization_pct']}%")
 
         ir_p = root / "a2_deckir.pptx"
         compile_deck_ir(ir, ir_p)
         g_a2 = evaluate_pptx(ir_p, audience="technical")
         p_a2 = profile_capabilities(ir_p)
-        rec("A2_deckir_5slide", "A", g_a2.passed and p_a2["overall_capability_utilization_pct"] == 100.0, f"gate={g_a2.total_score_0_80}/80, cap={p_a2['overall_capability_utilization_pct']}%")
+        rec("A2_deckir_5slide", "A", g_a2.passed and p_a2["overall_capability_utilization_pct"] >= 95.0, f"gate={g_a2.total_score_0_80}/80, cap={p_a2['overall_capability_utilization_pct']}%")
 
         mut = run_mutation_suite()
         rec("A3_clean_senior_accessible", "A", mut["clean_passed"] and mut["clean_score_0_80"] == 80.0, f"score={mut['clean_score_0_80']}/80")

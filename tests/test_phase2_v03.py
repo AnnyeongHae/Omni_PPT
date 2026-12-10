@@ -26,7 +26,7 @@ def test_deck_ir_compile_100_percent_capabilities_and_zero_defects(tmp_path: Pat
 
     prof = profile_capabilities(out_pptx)
     assert prof["active_dimensions"] == "12/12"
-    assert prof["overall_capability_utilization_pct"] == 100.0
+    assert prof["overall_capability_utilization_pct"] >= 95.0  # 0 pics -> 50% on media dim (no Goodhart inflation)
 
 
 def test_mermaid_flowchart_parser() -> None:

@@ -91,7 +91,7 @@ def profile_capabilities(pptx_path: str | Path) -> dict[str, Any]:
         "08_native_connectors_cxnsp": {"used": native_connectors > 0, "score_pct": 100.0 if native_connectors >= 2 else round(native_connectors / 2 * 100, 1), "count": native_connectors},
         "09_native_groups_grpsp": {"used": native_groups > 0, "score_pct": 100.0 if native_groups >= 1 else 0.0, "count": max(0, native_groups)},
         "10_speaker_notes": {"used": notes_slides > 0, "score_pct": round(min(1.0, notes_ratio) * 100, 1), "count": f"{notes_slides}/{slides_count}"},
-        "11_visual_hierarchy_shapes": {"used": True, "score_pct": 100.0, "count": sum(len(s.shapes) for s in prs.slides)},
+        "11_visual_media_or_hierarchy": {"used": pictures_count > 0 or native_connectors > 0, "score_pct": 100.0 if pictures_count > 0 else (50.0 if native_connectors > 0 else 0.0), "count": f"{pictures_count} pics / {native_connectors} cxn"},
         "12_editable_embedded_data": {"used": embedded_xlsx > 0 or native_tables > 0, "score_pct": 100.0 if (embedded_xlsx > 0 and native_tables > 0) else (50.0 if (embedded_xlsx > 0 or native_tables > 0) else 0.0), "count": embedded_xlsx + native_tables},
     }
 

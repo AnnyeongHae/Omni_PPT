@@ -1,0 +1,91 @@
+meta:
+  title: "Omni_PPT v1.1.0 — Astra Audit Fixes & Editorial Visual Craft"
+  audience: "executive"
+  theme: "warm_editorial_v11"
+  decision_question: "v1.1.0 엔진이 ASTRA 감사 반례를 100% 차단하고 경영진 제출 품질을 달성했는가?"
+
+claims:
+  - claim_id: "structural_s"
+    value: 80
+    unit: "/80"
+    period: "v1.1.0"
+    source: "Zero-Token Gate (Executive)"
+  - claim_id: "pdf_overlap"
+    value: 0
+    unit: "건"
+    period: "v1.1.0"
+    source: "Windows COM PDF Verifier"
+
+slides:
+  - slide_id: "s01_editorial_hero"
+    slide_type: "cover"
+    kicker: "CHAMPION v1.1.0  ·  EDITORIAL VISUAL CRAFT"
+    title: "데이터 무결성과 에디토리얼 시각 설계를 하나로 결합합니다"
+    speaker_notes: "표지: v1.1.0은 ASTRA 감사의 핵심 결함을 모두 수복하고, 첫 비대칭 에디토리얼 레이아웃과 스타일 락 이미지를 도입했습니다."
+    blocks:
+      - type: "editorial_split"
+        headline: "단순 카드 나열을 넘어, 검증된 근거와 시각적 여백으로 설득합니다."
+        body: "기존 v1.0.0의 차트·Excel 불일치, 범례 14.6pt 충돌, 미구현 블록 누락을 0-토큰 게이트로 100% 차단했습니다. 이제 경영진 기준(>=11pt)에서 구조 점수 {{claim:structural_s}}, PDF 충돌 {{claim:pdf_overlap}}을 달성합니다."
+        source: "Codex Astra v1.0.0 Audit & Windows COM PDF Verification"
+        image_path: "examples/assets/editorial_hero.jpg"
+        caption: "Style-Locked Editorial Illustration (0% Anisotropic Distortion, Uniform Scale Fit)"
+
+  - slide_id: "s02_chart_fixed"
+    slide_type: "data_chart"
+    kicker: "ASTRA FIRST PASS GATE  ·  ZERO LEGEND OVERLAP & XLSX SYNC"
+    title: "차트 범례 14.6pt 충돌 제거 및 내장 Excel 단일 트랜잭션 동기화"
+    speaker_notes: "슬라이드 2: 단일 시리즈 중복 범례를 제거해 14.6pt 충돌을 0건으로 만들었고, c:v와 embedded xlsx 불일치를 0-토큰으로 차단합니다."
+    blocks:
+      - type: "chart"
+        y_max: 100
+        categories: ["v0.0 Legacy", "v0.1.0", "v0.2.0", "v0.3.0", "v1.1.0 Fixed"]
+        series:
+          - name: "구조 점수 (S/80 환산)"
+            values: [20, 50, 75, 80, 80]
+        side_title: "v1.1.0 핵심 수복 4건"
+        side_bullets:
+          - lead: "범례 충돌 0건: "
+            body: "PDF 실측 텍스트 겹침 검출 게이트 통과"
+          - lead: "차트-XLSX 동기화: "
+            body: "999 vs 18 불일치 반례 100% 차단"
+          - lead: "액션 사후 검증: "
+            body: "없는 ID·부분 순열 reorder 즉시 롤백"
+          - lead: "순서 민감 캐시: "
+            body: "슬라이드 순서 변경 시 정확한 무효화"
+
+  - slide_id: "s03_two_col_verified"
+    slide_type: "comparison"
+    kicker: "IMPLEMENTED BLOCK CONTRACT  ·  TWO_COL_BULLETS"
+    title: "v1.0.0에서 누락되었던 two_col_bullets 블록을 정식 구현했습니다"
+    speaker_notes: "슬라이드 3: ASTRA가 지적한 미구현 블록 증발 결함을 수복해 모든 허용 블록이 100% 렌더링됩니다."
+    blocks:
+      - type: "two_col_bullets"
+        columns:
+          - heading: "구조·데이터 무결성 (S/80)"
+            items:
+              - lead: "단일 블록 레지스트리: "
+                body: "검증기와 컴파일러의 지원 목록 1:1 일치"
+              - lead: "XLSX 원자적 패치: "
+                body: "차트 캐시와 시트 셀 동시 갱신 및 검증"
+              - lead: "경영진 청중 통과: "
+                body: "최소 11pt 이상·금칙어 0건으로 80/80 달성"
+          - heading: "시각 자산 & 비용 통제 (V/100)"
+            items:
+              - lead: "DeckStyleLock: "
+                body: "팔레트·조명·질감 해시로 덱 스타일 일관성 고정"
+              - lead: "중복 과금 0건: "
+                body: "정규화 요청 키 캐시 + 비용 예약/정산 원장"
+              - lead: "점수 체계 분리: "
+                body: "S=80, V=40은 자동 No-Go로 승격 착시 차단"
+
+  - slide_id: "s04_flow_native"
+    slide_type: "process_flow"
+    kicker: "VISUAL CRAFT ROADMAP  ·  MERMAID-TO-DRAWINGML"
+    title: "v1.1.0부터 v2.0.0까지 단계별 Visual Craft Champion 승격 경로"
+    speaker_notes: "슬라이드 4: v1.1.0 데이터·에디토리얼 기반 위에 v1.2.0 로컬 누끼, v1.3.0 SVG 벡터, v2.0.0 2단계 VLM 심사를 올립니다."
+    blocks:
+      - type: "mermaid_flow"
+        mermaid: |
+          flowchart LR
+            A[v1.1.0\n코어 수복 & 에디토리얼] --> B[v1.2.0\n로컬 누끼 & 풀블리드] --> C[v1.3.0\nSVG 벡터 & 기업 템플릿] --> D[v2.0.0\n2단계 VLM & 블라인드 평가]
+        caption: "모든 버전은 S>=76/80, 치명 결함 0건, 분리된 V/100 미학 기준을 동시에 충족할 때만 Champion으로 승격합니다."

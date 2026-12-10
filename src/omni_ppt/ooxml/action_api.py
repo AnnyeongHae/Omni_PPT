@@ -19,26 +19,40 @@ def apply_edit_actions(ir: dict[str, Any], actions: list[dict[str, Any]]) -> dic
             op = act["op"]
             if op == "update_slide_title":
                 sid = act["slide_id"]
+                found = False
                 for sl in mutated["slides"]:
                     if sl["slide_id"] == sid:
                         sl["title"] = act["title"]
                         applied.append(f"update_slide_title:{sid}")
+                        found = True
                         break
+                if not found:
+                    raise ValueError(f"Target slide_id not found: {sid}")
             elif op == "update_claim_value":
                 cid = act["claim_id"]
+                found = False
                 for cl in mutated.get("claims", []):
                     if cl["claim_id"] == cid:
                         cl["value"] = float(act["value"])
                         applied.append(f"update_claim_value:{cid}")
+                        found = True
                         break
+                if not found:
+                    raise ValueError(f"Target claim_id not found: {cid}")
             elif op == "delete_slide":
                 sid = act["slide_id"]
+                before_n = len(mutated["slides"])
                 mutated["slides"] = [s for s in mutated["slides"] if s["slide_id"] != sid]
+                if len(mutated["slides"]) == before_n:
+                    raise ValueError(f"Target slide_id not found for delete: {sid}")
                 applied.append(f"delete_slide:{sid}")
             elif op == "reorder_slides":
                 order = act["order"]
+                existing_ids = [s["slide_id"] for s in mutated["slides"]]
+                if len(order) != len(existing_ids) or set(order) != set(existing_ids):
+                    raise ValueError("reorder_slides requires an exact permutation of existing slide IDs.")
                 by_id = {s["slide_id"]: s for s in mutated["slides"]}
-                mutated["slides"] = [by_id[sid] for sid in order if sid in by_id]
+                mutated["slides"] = [by_id[sid] for sid in order]
                 applied.append("reorder_slides")
             elif op == "insert_slide":
                 idx = int(act.get("index", len(mutated["slides"])))

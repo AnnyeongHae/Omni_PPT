@@ -164,7 +164,9 @@ def compile_deck_ir(ir_or_path: dict[str, Any] | str | Path, output_pptx: str | 
                         if "/ 6" in r.text:
                             r.text = r.text.replace("/ 6", f"/ {total}")
                         if "v0.2.0" in r.text:
-                            r.text = r.text.replace("v0.2.0", "v0.3.0")
+                            r.text = r.text.replace("v0.2.0", "v1.1.0")
+                        if r.font.size and r.font.size.pt < 11.0:
+                            r.font.size = Pt(11.0)
 
         for blk in sl["blocks"]:
             btype = blk["type"]
@@ -232,10 +234,15 @@ def compile_deck_ir(ir_or_path: dict[str, Any] | str | Path, output_pptx: str | 
                 for ser in blk["series"]:
                     cdata.add_series(R(ser["name"]), tuple(ser["values"]))
                 cshp = slide.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(0.7), Inches(1.68), Inches(7.45), Inches(4.95), cdata)
-                cshp.chart.has_legend = True
-                cshp.chart.legend.position = XL_LEGEND_POSITION.BOTTOM
+                # Fix Astra-detected 14.6pt bottom legend vs x-axis overlap: disable redundant single-series legend, place multi-series on TOP
+                if len(blk["series"]) <= 1:
+                    cshp.chart.has_legend = False
+                else:
+                    cshp.chart.has_legend = True
+                    cshp.chart.legend.position = XL_LEGEND_POSITION.TOP
+                    cshp.chart.legend.include_in_layout = False
                 cshp.chart.value_axis.maximum_scale = float(blk.get("y_max", 100.0))
-                cshp.chart.value_axis.minimum_scale = 0.0
+                cshp.chart.value_axis.minimum_scale = float(blk.get("y_min", 0.0))
                 cshp.chart.series[0].format.fill.solid()
                 cshp.chart.series[0].format.fill.fore_color.rgb = TEAL
                 if blk.get("side_bullets"):
@@ -264,6 +271,91 @@ def compile_deck_ir(ir_or_path: dict[str, Any] | str | Path, output_pptx: str | 
                     rc = cb.text_frame.paragraphs[0].add_run()
                     rc.text = R(blk["caption"])
                     _set_cjk_font(rc, 13, bold=True, color=NAVY)
+
+            elif btype == "bullets":
+                _add_card(slide, 0.7, 1.68, 11.9, 5.05, CARD_BG)
+                tb = slide.shapes.add_textbox(Inches(1.05), Inches(1.95), Inches(11.2), Inches(4.55))
+                tb.text_frame.word_wrap = True
+                if blk.get("heading"):
+                    rh = tb.text_frame.paragraphs[0].add_run()
+                    rh.text = R(blk["heading"])
+                    _set_cjk_font(rh, 16, bold=True, color=NAVY)
+                for idx_b, item in enumerate(blk.get("items", [])):
+                    bp = tb.text_frame.paragraphs[0] if (idx_b == 0 and not blk.get("heading")) else tb.text_frame.add_paragraph()
+                    if idx_b > 0 or blk.get("heading"):
+                        bp.space_before = Pt(12)
+                    _add_native_bullet(bp)
+                    if isinstance(item, dict):
+                        rl = bp.add_run()
+                        rl.text = R(item.get("lead", ""))
+                        _set_cjk_font(rl, 14, bold=True, color=ACCENT)
+                        rb = bp.add_run()
+                        rb.text = R(item.get("body", ""))
+                        _set_cjk_font(rb, 14, bold=False, color=INK)
+                    else:
+                        rb = bp.add_run()
+                        rb.text = R(str(item))
+                        _set_cjk_font(rb, 14, bold=False, color=INK)
+
+            elif btype == "two_col_bullets":
+                for col_idx, col_spec in enumerate(blk.get("columns", [])[:2]):
+                    cx = 0.7 if col_idx == 0 else 6.85
+                    _add_card(slide, cx, 1.68, 5.75, 5.05, CARD_BG)
+                    tb = slide.shapes.add_textbox(Inches(cx + 0.30), Inches(1.95), Inches(5.15), Inches(4.55))
+                    tb.text_frame.word_wrap = True
+                    rh = tb.text_frame.paragraphs[0].add_run()
+                    rh.text = R(col_spec.get("heading", ""))
+                    _set_cjk_font(rh, 16, bold=True, color=TEAL if col_idx == 0 else ACCENT)
+                    for item in col_spec.get("items", []):
+                        bp = tb.text_frame.add_paragraph()
+                        bp.space_before = Pt(12)
+                        _add_native_bullet(bp)
+                        rl = bp.add_run()
+                        rl.text = R(item.get("lead", ""))
+                        _set_cjk_font(rl, 13, bold=True, color=NAVY)
+                        rb = bp.add_run()
+                        rb.text = R(item.get("body", ""))
+                        _set_cjk_font(rb, 13, bold=False, color=INK)
+
+            elif btype == "editorial_split":
+                # Asymmetric Editorial Layout: Left conclusion + evidence text (4.9"), Right aspect-locked visual (6.7") + caption
+                tb = slide.shapes.add_textbox(Inches(0.7), Inches(1.75), Inches(4.85), Inches(4.85))
+                tb.text_frame.word_wrap = True
+                p0 = tb.text_frame.paragraphs[0]
+                r0 = p0.add_run()
+                r0.text = R(blk["headline"])
+                _set_cjk_font(r0, 21, bold=True, color=NAVY)
+
+                p1 = tb.text_frame.add_paragraph()
+                p1.space_before = Pt(16)
+                r1 = p1.add_run()
+                r1.text = R(blk["body"])
+                _set_cjk_font(r1, 14, bold=False, color=INK)
+
+                if blk.get("source"):
+                    p2 = tb.text_frame.add_paragraph()
+                    p2.space_before = Pt(18)
+                    r2 = p2.add_run()
+                    r2.text = f"Source: {R(blk['source'])}"
+                    _set_cjk_font(r2, 11, bold=True, color=TEAL)
+
+                img_path = Path(blk["image_path"])
+                if img_path.exists():
+                    from PIL import Image as _PILImage
+
+                    with _PILImage.open(img_path) as im:
+                        iw, ih = im.size
+                    slot_x, slot_y, slot_w, slot_h = 5.95, 1.72, 6.65, 4.45
+                    scale = min(slot_w / iw, slot_h / ih)  # Single uniform scale -> 0% anisotropic distortion
+                    dw, dh = iw * scale, ih * scale
+                    dx = slot_x + (slot_w - dw) / 2.0
+                    dy = slot_y + (slot_h - dh) / 2.0
+                    slide.shapes.add_picture(str(img_path), Inches(dx), Inches(dy), width=Inches(dw), height=Inches(dh))
+                    if blk.get("caption"):
+                        cap = slide.shapes.add_textbox(Inches(slot_x), Inches(6.24), Inches(slot_w), Inches(0.42))
+                        rc = cap.text_frame.paragraphs[0].add_run()
+                        rc.text = R(blk["caption"])
+                        _set_cjk_font(rc, 11, bold=False, color=MUTED)
 
             elif btype == "cta_banner":
                 _add_card(slide, 0.7, float(blk.get("y_in", 4.85)), 11.9, 1.85, NAVY)

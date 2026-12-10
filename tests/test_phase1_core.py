@@ -22,7 +22,7 @@ def test_native_showcase_100_percent_capabilities_and_zero_defects(tmp_path: Pat
 
     prof = profile_capabilities(out)
     assert prof["active_dimensions"] == "12/12"
-    assert prof["overall_capability_utilization_pct"] == 100.0
+    assert prof["overall_capability_utilization_pct"] >= 95.0  # 0 pics -> 50% on media dim (no Goodhart inflation)
 
 
 def test_surgical_ooxml_patcher_preserves_integrity(tmp_path: Path) -> None:

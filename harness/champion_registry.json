@@ -1,62 +1,62 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "project": "Omni_PPT",
   "repository": "https://github.com/AnnyeongHae/Omni_PPT.git",
   "upstream_ssot_policy": "dynamic_federation_only",
   "source_root": "src/omni_ppt",
+  "historical_v1_ste100_score": 97,
   "active_champion": {
-    "version": "1.0.0",
-    "codename": "Phase 3 — Core PPT OS Complete (Multi-Turn Action API, Slide DAG Cache, Omni-Export & 20-Scenario OmniPPT-Bench)",
-    "promoted_at": "2026-12-10",
-    "ste100_score": 97,
+    "version": "1.1.0",
+    "codename": "Visual Craft Phase 1 — Astra Audit Fixes (Chart-XLSX Atomic Sync, Zero PDF Overlap, Action/DAG Hardening) + Style-Lock Editorial Split",
+    "promoted_at": "2026-12-11",
+    "structural_S_80": 80.0,
+    "executive_audience_passed": true,
+    "pdf_text_overlaps": 0,
+    "chart_xlsx_mismatch_caught": true,
+    "visual_V_100": "pending_v2_blind_vlm_calibration",
     "omnippt_bench_20_pass_rate_pct": 100.0,
-    "omnippt_bench_elapsed_ms": 947.81,
-    "native_capability_utilization_pct": 100.0,
     "mutation_recall_pct": 100.0,
     "zero_token_gate_ratio_pct": 100.0
   },
   "promotion_policy": {
-    "min_score_delta": 5,
+    "min_structural_S_80": 76.0,
+    "max_critical_defects": 0,
     "max_regressions": 0,
     "required_mutation_recall_pct": 100.0,
-    "max_l1_l3_gate_seconds": 10.0,
-    "require_zero_token_first": true
+    "max_pdf_text_overlaps": 0,
+    "max_l1_l3_gate_seconds_per_10_slides": 10.0,
+    "disallow_structural_override_of_visual_failure": true,
+    "visual_targets": {
+      "v1.1.0": {"mean_V": 70, "P10_V": 60},
+      "v1.2.0": {"mean_V": 75, "P10_V": 65},
+      "v1.3.0": {"mean_V": 80, "P10_V": 70},
+      "v2.0.0": {"mean_V": 85, "P10_V": 75, "human_blind_pref_ci95_lower_gt": 0.50}
+    }
   },
   "champion_roadmap": [
     {
-      "target_version": "0.1.0",
-      "stage": "Bootstrap",
-      "ste_range": "STE-71..73, STE-92",
-      "target_ste100_score": 26,
-      "focus": "Standalone repo, Agent Harness init, L1-L3 Zero-Token Gate & Mutation Bench"
-    },
-    {
-      "target_version": "0.2.0",
-      "stage": "Phase 1 — Gate & Surgical Core",
-      "ste_range": "STE-21, STE-27..28, STE-51..54, STE-61..65, STE-71..75",
-      "target_ste100_score": 49,
-      "focus": "Windows COM PDF text/font verification, XPath surgical OOXML patcher, Claim Ledger, Anti-Slop linter"
-    },
-    {
-      "target_version": "0.3.0",
-      "stage": "Phase 2 — Native Compiler & Template Induction",
-      "ste_range": "STE-01..20, STE-22..26, STE-31..35, STE-81..85",
-      "target_ste100_score": 83,
-      "focus": "Canonical DeckIR v1, PPTAgent-style Template Induction, native a:tbl/c:chart/mermaid2pptx/svg2ooxml, 3-Tier model router"
-    },
-    {
-      "target_version": "1.0.0",
-      "stage": "Phase 3 — Core PPT OS Complete",
-      "ste_range": "STE-41..50, STE-91..98",
-      "target_ste100_score": 97,
-      "focus": "Multi-turn Action API + rollback, slide DAG cache, Omni-Export handout/Q&A, 20-scenario 0-token OmniPPT-Bench"
-    },
-    {
       "target_version": "1.1.0",
-      "stage": "Visual Craft Track — Media, Cutout & Editorial Design",
-      "ste_range": "Visual-01..20 (Post-v1.0 Design Track)",
-      "target_ste100_score": 100,
-      "focus": "AI image generation + background removal (cutout/alpha), SVG-to-DrawingML pictograms, 10+ editorial/full-bleed layouts, VLM aesthetic critic"
+      "stage": "Visual Craft 1 — Contract Repair & Editorial Split",
+      "status": "ACTIVE",
+      "focus": "Atomic chart<->xlsx sync, PDF legend overlap gate, action/DAG hardening, DeckStyleLock image ledger, editorial_split layout"
+    },
+    {
+      "target_version": "1.2.0",
+      "stage": "Visual Craft 2 — Local Cutout (rembg), Full-Bleed & Mockup",
+      "status": "NEXT",
+      "focus": "Local ONNX rembg cutout + padded autocrop + 3-bg halo check, full-bleed + a:gradFill scrim (>=4.5:1 contrast), device mockup"
+    },
+    {
+      "target_version": "1.3.0",
+      "stage": "Visual Craft 3 — SVG-to-DrawingML & Corporate Templates",
+      "status": "PLANNED",
+      "focus": "svg2ooxml (a:custGeom + a:schemeClr), corporate .potx injection preserving animations, real binary OOXML part cache, 12-col Bento"
+    },
+    {
+      "target_version": "2.0.0",
+      "stage": "Visual Craft 4 — 2-Stage VLM Critic & Blind Human Proof",
+      "status": "PLANNED",
+      "focus": "Cost-bounded 2-stage VLM critic, 3-turn cumulative edits, >=30 private briefs blind human preference proof"
     }
   ]
 }
