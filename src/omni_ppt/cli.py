@@ -7,11 +7,13 @@ import json
 import sys
 from pathlib import Path
 
+from omni_ppt.bench.full_suite import run_full_20_suite
 from omni_ppt.bench.runner import run_mutation_suite
 from omni_ppt.gates.capability_profiler import profile_capabilities
 from omni_ppt.gates.zero_token_gate import evaluate_pptx
 from omni_ppt.ooxml.ir_compiler import compile_deck_ir
 from omni_ppt.ooxml.native_showcase_builder import build_showcase_deck
+from omni_ppt.ooxml.omni_export import export_handout_and_qa
 from omni_ppt.ooxml.surgical_patcher import surgical_patch_pptx
 from omni_ppt.ooxml.template_induction import induce_template_manifest
 
@@ -51,7 +53,12 @@ def main(argv: list[str] | None = None) -> int:
     p_induce = sub.add_parser("induce", help="Induce PPTAgent-style TemplateManifest JSON from an existing .pptx")
     p_induce.add_argument("pptx")
 
+    p_exp = sub.add_parser("export-notes", help="Export grounded Presenter Handout & Q&A Markdown from DeckIR")
+    p_exp.add_argument("ir_yaml")
+    p_exp.add_argument("--out", default="examples/Omni_PPT_Handout_QA.md")
+
     sub.add_parser("bench", help="Run OmniPPT-Bench Zero-Token Mutation & Baseline Suite")
+    sub.add_parser("bench-full", help="Run OmniPPT-Bench v1.0.0 Full 20-Scenario Regression Suite (0-token)")
     sub.add_parser("champion", help="Show active Champion version and STE100 promotion roadmap")
 
     args = parser.parse_args(argv)
@@ -84,10 +91,20 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0
 
+    if args.cmd == "export-notes":
+        res = export_handout_and_qa(args.ir_yaml, args.out)
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+
     if args.cmd == "bench":
         res = run_mutation_suite()
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0 if res["all_assertions_ok"] else 1
+
+    if args.cmd == "bench-full":
+        res = run_full_20_suite()
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0 if res["all_passed"] else 1
 
     if args.cmd == "champion":
         reg = _find_registry()

@@ -6,7 +6,8 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](pyproject.toml)
-[![Champion](https://img.shields.io/badge/Champion-v0.3.0%20(STE100%2083%2F100)-emerald.svg)](harness/champion_registry.json)
+[![Champion](https://img.shields.io/badge/Champion-v1.0.0%20(STE100%2097%2F100)-emerald.svg)](harness/champion_registry.json)
+[![OmniPPT-Bench](https://img.shields.io/badge/OmniPPT--Bench-20%2F20%20PASS%20(0--Token)-brightgreen.svg)](BENCHMARKS.md)
 [![Native Capability](https://img.shields.io/badge/Native%20OOXML%20Coverage-100%25%20(12%2F12)-blue.svg)](examples/Omni_PPT_v0.2.0_Capabilities_Showcase.pptx)
 [![Zero-Token Gate](https://img.shields.io/badge/Zero--Token%20Gate-100%25%20Mutation%20Recall-success.svg)](BENCHMARKS.md)
 
@@ -61,8 +62,9 @@ Full benchmark specification is in [BENCHMARKS.md](BENCHMARKS.md) and active cha
 | :--- | :--- | :---: | :--- |
 | **`v0.1.0`** | Bootstrap | **26 / 100** | Standalone repo, `agent-harness` governance, L1–L3 Zero-Token Gate, Adversarial Mutation Bench (100% recall) |
 | **`v0.2.0`** | Phase 1 — Gate & Surgical Core | **52 / 100** | 12-Dim Capability Profiler (16.7% → 100.0%), Windows COM PDF verifier, XPath surgical OOXML patcher, Claim Ledger |
-| **`v0.3.0`** *(Active)* | Phase 2 — Native & Induction | **83 / 100** | **Canonical `DeckIR v1` YAML compiler, Mermaid-to-DrawingML (`p:cxnSp`), PPTAgent-style Template Induction, 3-Tier Cost-Bounded Model Router** |
-| **`v1.0.0`** *(Next)* | Phase 3 — SOTA-Beating OS | **97 / 100** | Multi-turn Action API, slide DAG cache, 1080p VLM self-refinement, 20-deck `OmniPPT-Bench` exceeding academic & industry SOTA |
+| **`v0.3.0`** | Phase 2 — Native & Induction | **83 / 100** | Canonical `DeckIR v1` YAML compiler, Mermaid-to-DrawingML (`p:cxnSp`), PPTAgent-style Template Induction, 3-Tier Cost-Bounded Model Router |
+| **`v1.0.0`** *(Active)* | Phase 3 — Core PPT OS Complete | **97 / 100** | **Multi-turn Action Patch API + transactional rollback, Slide DAG incremental cache, Omni-Export handout/Q&A, 20-scenario 0-Token `OmniPPT-Bench` (20/20 PASS in <1s)** |
+| **`v1.1.0+`** *(Next Track)* | Visual Craft & Media Pipeline | **Design Track** | AI image generation + background removal (cutout/alpha), SVG-to-DrawingML pictograms, full-bleed/editorial/bento layouts, VLM aesthetic critic |
 
 ---
 

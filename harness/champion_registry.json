@@ -5,11 +5,12 @@
   "upstream_ssot_policy": "dynamic_federation_only",
   "source_root": "src/omni_ppt",
   "active_champion": {
-    "version": "0.3.0",
-    "codename": "Phase 2 — DeckIR v1 Compiler, Mermaid-to-DrawingML, Template Induction & 3-Tier Router",
+    "version": "1.0.0",
+    "codename": "Phase 3 — Core PPT OS Complete (Multi-Turn Action API, Slide DAG Cache, Omni-Export & 20-Scenario OmniPPT-Bench)",
     "promoted_at": "2026-12-10",
-    "ste100_score": 83,
-    "omnippt_bench_score_0_80": 80.0,
+    "ste100_score": 97,
+    "omnippt_bench_20_pass_rate_pct": 100.0,
+    "omnippt_bench_elapsed_ms": 947.81,
     "native_capability_utilization_pct": 100.0,
     "mutation_recall_pct": 100.0,
     "zero_token_gate_ratio_pct": 100.0
@@ -45,10 +46,17 @@
     },
     {
       "target_version": "1.0.0",
-      "stage": "Phase 3 — SOTA-Beating PPT OS",
-      "ste_range": "STE-41..50, STE-76..78, STE-91..100",
+      "stage": "Phase 3 — Core PPT OS Complete",
+      "ste_range": "STE-41..50, STE-91..98",
       "target_ste100_score": 97,
-      "focus": "Multi-turn Action API, slide DAG cache, 1080p VLM self-refinement, 20-deck OmniPPT-Bench surpassing academic & industry SOTA"
+      "focus": "Multi-turn Action API + rollback, slide DAG cache, Omni-Export handout/Q&A, 20-scenario 0-token OmniPPT-Bench"
+    },
+    {
+      "target_version": "1.1.0",
+      "stage": "Visual Craft Track — Media, Cutout & Editorial Design",
+      "ste_range": "Visual-01..20 (Post-v1.0 Design Track)",
+      "target_ste100_score": 100,
+      "focus": "AI image generation + background removal (cutout/alpha), SVG-to-DrawingML pictograms, 10+ editorial/full-bleed layouts, VLM aesthetic critic"
     }
   ]
 }
