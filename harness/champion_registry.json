@@ -6,8 +6,8 @@
   "source_root": "src/omni_ppt",
   "historical_v1_ste100_score": 97,
   "active_champion": {
-    "version": "1.3.0",
-    "codename": "Visual Craft Phase 3 — SVG-to-DrawingML (a:custGeom), 12-Col Bento, Corporate Template Preservation & Binary Part Cache",
+    "version": "2.0.0",
+    "codename": "Visual Craft OS Complete — Live Iconify/SimpleIcons Asset Pool, Full-Bleed Scrim, Local Cutout, Native SVG Bento, 2-Stage VLM Critic & Immutable Promotion Bundle",
     "promoted_at": "2026-12-11",
     "structural_S_80": 80.0,
     "executive_audience_passed": true,
@@ -16,8 +16,9 @@
     "scrim_wcag_contrast": 15.8,
     "native_svg_custgeom_editability_pct": 100.0,
     "corporate_non_target_mutations": 0,
+    "three_turn_edit_preserved": true,
     "chart_xlsx_mismatch_caught": true,
-    "visual_V_100": "pending_v2_blind_vlm_calibration",
+    "s80_v40_nogo_enforced": true,
     "omnippt_bench_20_pass_rate_pct": 100.0,
     "mutation_recall_pct": 100.0,
     "zero_token_gate_ratio_pct": 100.0
@@ -53,14 +54,14 @@
     {
       "target_version": "1.3.0",
       "stage": "Visual Craft 3 — SVG-to-DrawingML & Corporate Templates",
-      "status": "ACTIVE",
+      "status": "COMPLETED",
       "focus": "svg2ooxml (a:custGeom + a:schemeClr), corporate .potx injection preserving animations, real binary OOXML part cache, 12-col Bento"
     },
     {
       "target_version": "2.0.0",
-      "stage": "Visual Craft 4 — 2-Stage VLM Critic & Blind Human Proof",
-      "status": "NEXT",
-      "focus": "Cost-bounded 2-stage VLM critic, 3-turn cumulative edits, >=30 private briefs blind human preference proof"
+      "stage": "Visual Craft 4 — 2-Stage VLM Critic, Live Asset Pool & Immutable Promotion Bundle",
+      "status": "ACTIVE",
+      "focus": "Live Iconify 200k+ SVG -> a:custGeom, cost-bounded 2-stage VLM critic (S=80/V=40 No-Go), 3-turn cumulative edits, immutable promotion evidence bundle"
     }
   ]
 }

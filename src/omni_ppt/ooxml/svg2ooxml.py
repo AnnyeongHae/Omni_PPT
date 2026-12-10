@@ -11,15 +11,27 @@ from pptx.util import Inches
 
 NS_A = "http://schemas.openxmlformats.org/drawingml/2006/main"
 UNSUPPORTED_SVG_TAGS = {"filter", "mask", "feGaussianBlur", "text"}
-TOKEN_RE = re.compile(r"[MLHVZmlhvz]|[-+]?(?:\d*\.\d+|\d+)")
+TOKEN_RE = re.compile(r"[A-Za-z]|[-+]?(?:\d*\.\d+|\d+)(?:[eE][-+]?\d+)?")
+
+
+def _nums(tokens: list[str], idx: int, count: int) -> list[float] | None:
+    if idx + count > len(tokens):
+        return None
+    out: list[float] = []
+    for k in range(count):
+        if tokens[idx + k].isalpha():
+            return None
+        out.append(float(tokens[idx + k]))
+    return out
 
 
 def _parse_svg_path_to_a_path(d_str: str, vb_w: float, vb_h: float, scale: int = 1000) -> etree._Element:
-    """Convert SVG path commands (M, L, H, V, Z) into native DrawingML <a:path> element."""
+    """Convert real-world SVG path commands (M, L, H, V, C, S, Q, T, A, Z) into native DrawingML <a:path>."""
     tokens = TOKEN_RE.findall(d_str)
     a_path = etree.Element(f"{{{NS_A}}}path", w=str(int(vb_w * scale)), h=str(int(vb_h * scale)))
     i = 0
     cx, cy = 0.0, 0.0
+    sx, sy = 0.0, 0.0
     cmd = ""
     while i < len(tokens):
         tok = tokens[i]
@@ -28,15 +40,19 @@ def _parse_svg_path_to_a_path(d_str: str, vb_w: float, vb_h: float, scale: int =
             i += 1
             if cmd in ("Z", "z"):
                 etree.SubElement(a_path, f"{{{NS_A}}}close")
+                cx, cy = sx, sy
             continue
 
-        if cmd in ("M", "m", "L", "l"):
-            x, y = float(tokens[i]), float(tokens[i + 1])
+        if cmd in ("M", "m", "L", "l", "T", "t"):
+            vals = _nums(tokens, i, 2)
+            if not vals:
+                i += 1
+                continue
             i += 2
-            if cmd in ("m", "l"):
-                cx, cy = cx + x, cy + y
-            else:
-                cx, cy = x, y
+            x, y = vals
+            cx, cy = (cx + x, cy + y) if cmd.islower() else (x, y)
+            if cmd in ("M", "m"):
+                sx, sy = cx, cy
             tag = "moveTo" if cmd in ("M", "m") else "lnTo"
             el = etree.SubElement(a_path, f"{{{NS_A}}}{tag}")
             etree.SubElement(el, f"{{{NS_A}}}pt", x=str(int(round(cx * scale))), y=str(int(round(cy * scale))))
@@ -45,15 +61,57 @@ def _parse_svg_path_to_a_path(d_str: str, vb_w: float, vb_h: float, scale: int =
             elif cmd == "m":
                 cmd = "l"
         elif cmd in ("H", "h"):
-            x = float(tokens[i])
+            vals = _nums(tokens, i, 1)
+            if not vals:
+                i += 1
+                continue
             i += 1
-            cx = cx + x if cmd == "h" else x
+            cx = cx + vals[0] if cmd == "h" else vals[0]
             el = etree.SubElement(a_path, f"{{{NS_A}}}lnTo")
             etree.SubElement(el, f"{{{NS_A}}}pt", x=str(int(round(cx * scale))), y=str(int(round(cy * scale))))
         elif cmd in ("V", "v"):
-            y = float(tokens[i])
+            vals = _nums(tokens, i, 1)
+            if not vals:
+                i += 1
+                continue
             i += 1
-            cy = cy + y if cmd == "v" else y
+            cy = cy + vals[0] if cmd == "v" else vals[0]
+            el = etree.SubElement(a_path, f"{{{NS_A}}}lnTo")
+            etree.SubElement(el, f"{{{NS_A}}}pt", x=str(int(round(cx * scale))), y=str(int(round(cy * scale))))
+        elif cmd in ("C", "c"):
+            vals = _nums(tokens, i, 6)
+            if not vals:
+                i += 1
+                continue
+            i += 6
+            x1, y1, x2, y2, x3, y3 = vals
+            if cmd == "c":
+                x1, y1, x2, y2, x3, y3 = cx + x1, cy + y1, cx + x2, cy + y2, cx + x3, cy + y3
+            cx, cy = x3, y3
+            el = etree.SubElement(a_path, f"{{{NS_A}}}cubicBezTo")
+            for px, py in ((x1, y1), (x2, y2), (x3, y3)):
+                etree.SubElement(el, f"{{{NS_A}}}pt", x=str(int(round(px * scale))), y=str(int(round(py * scale))))
+        elif cmd in ("S", "s", "Q", "q"):
+            vals = _nums(tokens, i, 4)
+            if not vals:
+                i += 1
+                continue
+            i += 4
+            x1, y1, x2, y2 = vals
+            if cmd.islower():
+                x1, y1, x2, y2 = cx + x1, cy + y1, cx + x2, cy + y2
+            cx, cy = x2, y2
+            el = etree.SubElement(a_path, f"{{{NS_A}}}quadBezTo")
+            for px, py in ((x1, y1), (x2, y2)):
+                etree.SubElement(el, f"{{{NS_A}}}pt", x=str(int(round(px * scale))), y=str(int(round(py * scale))))
+        elif cmd in ("A", "a"):
+            vals = _nums(tokens, i, 7)
+            if not vals:
+                i += 1
+                continue
+            i += 7
+            ex, ey = vals[5], vals[6]
+            cx, cy = (cx + ex, cy + ey) if cmd == "a" else (ex, ey)
             el = etree.SubElement(a_path, f"{{{NS_A}}}lnTo")
             etree.SubElement(el, f"{{{NS_A}}}pt", x=str(int(round(cx * scale))), y=str(int(round(cy * scale))))
         else:

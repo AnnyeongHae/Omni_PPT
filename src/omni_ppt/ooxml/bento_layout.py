@@ -11,6 +11,7 @@ from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.util import Inches, Pt
 
+from omni_ppt.media.asset_pool import AssetPool
 from omni_ppt.ooxml.native_showcase_builder import (
     BORDER,
     CARD_BG,
@@ -90,7 +91,14 @@ def render_bento_grid(slide: Any, blk: dict[str, Any], R: Callable[[str], str]) 
                 card.line.width = Pt(1.0)
 
             icon_key = cell.get("icon", "shield")
-            svg_xml = BUILTIN_SVG_ICONS.get(icon_key, BUILTIN_SVG_ICONS["shield"])
+            if isinstance(icon_key, str) and icon_key.startswith("iconify:"):
+                pool = AssetPool()
+                svg_xml = pool.fetch_iconify_svg(icon_key.split("iconify:", 1)[1])["svg_xml"]
+            elif isinstance(icon_key, str) and icon_key.startswith("simpleicons:"):
+                pool = AssetPool()
+                svg_xml = pool.fetch_simple_icon_svg(icon_key.split("simpleicons:", 1)[1])["svg_xml"]
+            else:
+                svg_xml = BUILTIN_SVG_ICONS.get(icon_key, BUILTIN_SVG_ICONS["shield"])
             add_svg_as_native_drawingml(
                 slide,
                 svg_xml,

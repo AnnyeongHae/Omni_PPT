@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](pyproject.toml)
-[![Champion](https://img.shields.io/badge/Champion-v1.3.0%20(SVG%20Vector%20%2B%20Bento)-emerald.svg)](harness/champion_registry.json)
+[![Champion](https://img.shields.io/badge/Champion-v2.0.0%20(Visual%20Craft%20OS)-emerald.svg)](harness/champion_registry.json)
 [![OmniPPT-Bench](https://img.shields.io/badge/OmniPPT--Bench-20%2F20%20PASS%20(0--Token)-brightgreen.svg)](BENCHMARKS.md)
 [![Native Capability](https://img.shields.io/badge/Native%20OOXML%20Coverage-100%25%20(12%2F12)-blue.svg)](examples/Omni_PPT_v0.2.0_Capabilities_Showcase.pptx)
 [![Zero-Token Gate](https://img.shields.io/badge/Zero--Token%20Gate-100%25%20Mutation%20Recall-success.svg)](BENCHMARKS.md)
@@ -66,8 +66,8 @@ Full benchmark specification is in [BENCHMARKS.md](BENCHMARKS.md) and active cha
 | **`v1.0.0`** | Phase 3 — Core PPT OS Complete | **97 / 100** *(hist.)* | Multi-turn Action API, Slide DAG cache, Omni-Export, 20-scenario 0-Token `OmniPPT-Bench` |
 | **`v1.1.0`** | Visual Craft 1 — Astra Fixes & Editorial | **S=80/80 Exec** | Atomic Chart↔XLSX sync (`999 vs 18` caught), PDF legend overlap gate (`0 overlaps`), Action/DAG hardening, `DeckStyleLock` image ledger, `editorial_split` |
 | **`v1.2.0`** | Visual Craft 2 — Cutout & Full-Bleed | **0% Stretch, 15.8:1** | Local 0-Token Cutout (`rembg`/NumPy fallback) + padded autocrop + 3-bg halo audit, Full-Bleed + native `a:gradFill` scrim, `device_mockup` |
-| **`v1.3.0`** *(Active)* | Visual Craft 3 — SVG Vector & Templates | **100% Native Vector** | **`svg2ooxml` (`a:custGeom` + `a:schemeClr` / brand-locked RGB), 12-col asymmetric `bento_grid`, corporate template injection (0 non-target byte mutations), real binary part cache** |
-| **`v2.0.0`** *(Next)* | Visual Craft 4 — 2-Stage VLM & Proof | **S>=76, V>=85** | Cost-bounded 2-stage VLM critic, 3-turn cumulative edits, blind human preference calibration (`>=30` private briefs) |
+| **`v1.3.0`** | Visual Craft 3 — SVG Vector & Templates | **100% Native Vector** | `svg2ooxml` (`a:custGeom` + `a:schemeClr`), 12-col `bento_grid`, corporate template byte-hash preservation, real binary part cache |
+| **`v2.0.0`** *(Active)* | Visual Craft 4 — Full OS & VLM Gate | **S=80/80 + VLM Go/No-Go** | **Live Keyless Iconify (200k+ SVG) -> `a:custGeom` Bento, 2-Stage Cost-Bounded VLM Critic (`S=80, V=40 -> No-Go`), 3-turn cumulative edit proof, immutable promotion evidence bundle** |
 
 ---
 

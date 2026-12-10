@@ -1,0 +1,146 @@
+meta:
+  title: "Omni_PPT v2.0.0 — Full Visual Craft & Zero-Token OS Showcase"
+  audience: "executive"
+  theme: "omni_v20_master"
+  decision_question: "Omni_PPT v2.0.0을 표준 프레젠테이션 자동화·조작 엔진으로 정식 승격할 것인가?"
+
+claims:
+  - claim_id: "struct_s"
+    value: 80
+    unit: "/80"
+    period: "v2.0.0"
+    source: "Zero-Token Gate (Executive)"
+  - claim_id: "distortion"
+    value: 0
+    unit: "%"
+    period: "v2.0.0"
+    source: "Media Gate"
+  - claim_id: "contrast"
+    value: 15.8
+    unit: ":1"
+    period: "v2.0.0"
+    source: "WCAG 2.1 Scrim"
+
+slides:
+  - slide_id: "s01_hero"
+    slide_type: "cover"
+    kicker: "CHAMPION v2.0.0  ·  FULL-BLEED HERO"
+    title: "Omni_PPT v2.0.0: 0-토큰 무결성과 에디토리얼 시각 설계의 완성"
+    speaker_notes: "표지: 풀블리드 배경과 네이티브 OOXML a:gradFill 스크림으로 15.8:1 가독성과 0% 왜곡을 달성했습니다."
+    blocks:
+      - type: "full_bleed_hero"
+        kicker: "OMNI_PPT CHAMPION v2.0.0  ·  VISUAL CRAFT OS"
+        headline: "데이터 무결성과 잡지급 디자인을 동시에 증명합니다."
+        body: "구조 점수 {{claim:struct_s}}(경영진 기준), 이미지 왜곡 {{claim:distortion}}, 스크림 대비 {{claim:contrast}}, 그리고 200,000+ 무료 SVG 벡터 풀을 하나의 네이티브 파이프라인으로 통합했습니다."
+        source: "Omni_PPT v2.0.0 Promotion Evidence Bundle"
+        image_path: "examples/assets/editorial_hero.jpg"
+
+  - slide_id: "s02_bento_live_svg"
+    slide_type: "exec_summary"
+    kicker: "LIVE ASSET POOL  ·  ICONIFY 200,000+ SVG -> NATIVE a:custGeom"
+    title: "무료 Iconify·Simple Icons API에서 실시간 가져온 네이티브 벡터 벤토"
+    speaker_notes: "슬라이드 2: API 키 없이 Iconify에서 내려받은 실제 SVG를 a:custGeom 네이티브 도형으로 컴파일해 12열 벤토에 배치했습니다."
+    blocks:
+      - type: "bento_grid"
+        rows:
+          - - col_span: 7
+              dark: true
+              icon: "iconify:mdi:shield-check"
+              icon_color_mode: "brand_locked"
+              brand_hex: "C85A32"
+              title: "Iconify 실시간 벡터 풀 (200,000+ SVG, Keyless)"
+              body: "mdi:shield-check 같은 오픈소스 SVG를 API 키 없이 로컬 캐시로 내려받아 100% 편집 가능한 네이티브 a:custGeom 도형으로 변환합니다."
+            - col_span: 5
+              tint: true
+              icon: "iconify:mdi:chart-bar"
+              icon_color_mode: "theme"
+              theme_color: "accent1"
+              title: "차트·Excel 원자적 동기화"
+              body: "999 vs 18 불일치와 14.6pt 범례 충돌을 0-토큰 게이트로 원천 차단합니다."
+          - - col_span: 4
+              icon: "iconify:mdi:layers"
+              icon_color_mode: "theme"
+              theme_color: "accent1"
+              title: "기업 템플릿 바이트 보존"
+              body: "비대상 파트의 압축 해제 바이트 SHA-256 변형 0건을 증명합니다."
+            - col_span: 4
+              icon: "iconify:mdi:flash"
+              icon_color_mode: "brand_locked"
+              brand_hex: "1E6F73"
+              title: "실제 바이너리 파트 캐시"
+              body: "수정하지 않은 슬라이드 XML 파트를 디스크에서 재사용합니다."
+            - col_span: 4
+              icon: "iconify:mdi:eye-check"
+              icon_color_mode: "theme"
+              theme_color: "accent1"
+              title: "2단계 VLM 시각 심사"
+              body: "S=80, V=40은 자동 No-Go로 구조 만점 착시를 차단합니다."
+
+  - slide_id: "s03_cutout"
+    slide_type: "problem"
+    kicker: "LOCAL 0-TOKEN CUTOUT  ·  PADDED AUTOCROP & 3-BG HALO AUDIT"
+    title: "로컬 배경 제거(누끼)로 다크 캔버스 위 피사체 집중도를 극대화합니다"
+    speaker_notes: "슬라이드 3: 로컬 0-토큰 누끼와 보호 여백 autocrop, 3색 배경 헤일로 검사를 통과한 투명 PNG를 합성했습니다."
+    blocks:
+      - type: "cutout_feature"
+        headline: "사각형 테두리를 벗어난 입체적 시각 전달"
+        cutout_path: "examples/assets/editorial_hero_cutout.png"
+        bullets:
+          - lead: "로컬 0-토큰 매팅: "
+            body: "rembg/ONNX 우선, 경량 환경 NumPy 소프트 매팅 자동 폴백"
+          - lead: "빈/전면 마스크 차단: "
+            body: "전경 비율 이상 시 자동 실패 처리해 깨진 누끼 유입 방지"
+          - lead: "3색 배경 헤일로 감사: "
+            body: "검정·흰색·슬라이드 배경 합성으로 경계 품질 수치화"
+
+  - slide_id: "s04_mockup"
+    slide_type: "evidence_gallery"
+    kicker: "DEVICE MOCKUP  ·  REPLACEABLE SCREEN SLOT"
+    title: "네이티브 디바이스 목업과 0% 왜곡 피팅으로 제품 증거를 제시합니다"
+    speaker_notes: "슬라이드 4: 프레임과 화면 슬롯을 분리해 세로·초광각 이미지로 교체해도 종횡비 왜곡 0%를 유지합니다."
+    blocks:
+      - type: "device_mockup"
+        headline: "프레임과 화면을 분리한 편집 가능 목업"
+        screen_image: "examples/assets/editorial_hero.jpg"
+        bullets:
+          - lead: "비등방 왜곡 0.0%: "
+            body: "단일 배율 contain/cover와 a:srcRect 크롭으로 찌그러짐 차단"
+          - lead: "세로 이미지 교체 검증: "
+            body: "900x1600 세로 이미지 주입 시에도 >=150 DPI 유지"
+          - lead: "권리·출처 원장 연동: "
+            body: "모든 생성/스톡 이미지의 라이선스와 비용을 JSON 원장에 기록"
+
+  - slide_id: "s05_chart"
+    slide_type: "data_chart"
+    kicker: "VERIFIED NATIVE CHART  ·  ZERO LEGEND OVERLAP"
+    title: "v0.0부터 v2.0.0까지 실측 구조·품질 진화 (충돌 0건 네이티브 차트)"
+    speaker_notes: "슬라이드 5: 내장 Excel 시트와 원자적으로 동기화되고 PDF 텍스트 겹침 0건을 통과한 네이티브 차트입니다."
+    blocks:
+      - type: "chart"
+        y_max: 100
+        categories: ["v0.0 Legacy", "v1.0.0 Core", "v1.1.0 Fixes", "v1.2.0 Craft", "v2.0.0 Full"]
+        series:
+          - name: "통합 품질 지표"
+            values: [18, 62, 76, 84, 92]
+        side_title: "v2.0.0 승격 Go/No-Go"
+        side_bullets:
+          - lead: "구조 하한: "
+            body: "경영진 청중 S >= 76/80, 치명 결함·PDF 겹침 0건"
+          - lead: "미학 하한: "
+            body: "VLM 평균 V >= 85/100, 하위 P10 >= 75/100"
+          - lead: "3턴 누적 편집: "
+            body: "비대상 파트 압축해제 바이트 해시 100% 보존"
+          - lead: "증빙 번들: "
+            body: "SHA-256·점수·비용·판정을 JSON으로 불변 기록"
+
+  - slide_id: "s06_flow"
+    slide_type: "process_flow"
+    kicker: "END-TO-END ZERO-TOKEN FIRST PIPELINE  ·  MERMAID-TO-DRAWINGML"
+    title: "입력부터 증빙 번들까지 4단계 무결성 파이프라인 (네이티브 커넥터)"
+    speaker_notes: "슬라이드 6: Mermaid 문법에서 컴파일된 네이티브 플로우차트로 v2.0.0 전체 아키텍처를 마무리합니다."
+    blocks:
+      - type: "mermaid_flow"
+        mermaid: |
+          flowchart LR
+            A[DeckIR & Asset Pool\nIconify·Pixabay·StyleLock] --> B[Native Visual Compiler\nFullBleed·Cutout·Bento·Chart] --> C[0-Token Gate L1-L3\nXLSX·PDF충돌·왜곡·대비] --> D[2-Stage VLM & Bundle\nS/80+V/100 Go/No-Go]
+        caption: "Omni_PPT v2.0.0 — https://github.com/AnnyeongHae/Omni_PPT  ·  MIT License  ·  Zero-Token First Visual Craft OS"
