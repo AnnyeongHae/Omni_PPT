@@ -33,6 +33,7 @@ VALID_BLOCK_TYPES = {
     "full_bleed_hero",
     "cutout_feature",
     "device_mockup",
+    "bento_grid",
     "cta_banner",
 }
 

@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](pyproject.toml)
-[![Champion](https://img.shields.io/badge/Champion-v1.2.0%20(Full--Bleed%20%2B%20Cutout)-emerald.svg)](harness/champion_registry.json)
+[![Champion](https://img.shields.io/badge/Champion-v1.3.0%20(SVG%20Vector%20%2B%20Bento)-emerald.svg)](harness/champion_registry.json)
 [![OmniPPT-Bench](https://img.shields.io/badge/OmniPPT--Bench-20%2F20%20PASS%20(0--Token)-brightgreen.svg)](BENCHMARKS.md)
 [![Native Capability](https://img.shields.io/badge/Native%20OOXML%20Coverage-100%25%20(12%2F12)-blue.svg)](examples/Omni_PPT_v0.2.0_Capabilities_Showcase.pptx)
 [![Zero-Token Gate](https://img.shields.io/badge/Zero--Token%20Gate-100%25%20Mutation%20Recall-success.svg)](BENCHMARKS.md)
@@ -65,8 +65,9 @@ Full benchmark specification is in [BENCHMARKS.md](BENCHMARKS.md) and active cha
 | **`v0.3.0`** | Phase 2 — Native & Induction | **83 / 100** | Canonical `DeckIR v1` YAML compiler, Mermaid-to-DrawingML (`p:cxnSp`), PPTAgent-style Template Induction, 3-Tier Cost-Bounded Model Router |
 | **`v1.0.0`** | Phase 3 — Core PPT OS Complete | **97 / 100** *(hist.)* | Multi-turn Action API, Slide DAG cache, Omni-Export, 20-scenario 0-Token `OmniPPT-Bench` |
 | **`v1.1.0`** | Visual Craft 1 — Astra Fixes & Editorial | **S=80/80 Exec** | Atomic Chart↔XLSX sync (`999 vs 18` caught), PDF legend overlap gate (`0 overlaps`), Action/DAG hardening, `DeckStyleLock` image ledger, `editorial_split` |
-| **`v1.2.0`** *(Active)* | Visual Craft 2 — Cutout & Full-Bleed | **0% Stretch, 15.8:1** | **Local 0-Token Cutout (`rembg`/NumPy fallback) + padded autocrop + 3-bg halo audit, Full-Bleed + native `a:gradFill` scrim (`15.8:1` WCAG), native `device_mockup`** |
-| **`v1.3.0`** *(Next)* | Visual Craft 3 — SVG Vector & Templates | **S>=76, V>=80** | `svg2ooxml` (`a:custGeom` + `a:schemeClr`), corporate `.potx` injection preserving animations, real binary OOXML part cache, 12-col Bento |
+| **`v1.2.0`** | Visual Craft 2 — Cutout & Full-Bleed | **0% Stretch, 15.8:1** | Local 0-Token Cutout (`rembg`/NumPy fallback) + padded autocrop + 3-bg halo audit, Full-Bleed + native `a:gradFill` scrim, `device_mockup` |
+| **`v1.3.0`** *(Active)* | Visual Craft 3 — SVG Vector & Templates | **100% Native Vector** | **`svg2ooxml` (`a:custGeom` + `a:schemeClr` / brand-locked RGB), 12-col asymmetric `bento_grid`, corporate template injection (0 non-target byte mutations), real binary part cache** |
+| **`v2.0.0`** *(Next)* | Visual Craft 4 — 2-Stage VLM & Proof | **S>=76, V>=85** | Cost-bounded 2-stage VLM critic, 3-turn cumulative edits, blind human preference calibration (`>=30` private briefs) |
 
 ---
 

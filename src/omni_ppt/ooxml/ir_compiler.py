@@ -35,6 +35,7 @@ from omni_ppt.ooxml.native_showcase_builder import (
     _set_cjk_font,
 )
 
+from omni_ppt.ooxml.bento_layout import render_bento_grid
 from omni_ppt.ooxml.visual_layouts import render_cutout_feature, render_device_mockup, render_full_bleed_hero
 
 MERMAID_NODE_RE = re.compile(r"([A-Za-z0-9_]+)\[([^\]]+)\]")
@@ -367,6 +368,9 @@ def compile_deck_ir(ir_or_path: dict[str, Any] | str | Path, output_pptx: str | 
 
             elif btype == "device_mockup":
                 render_device_mockup(slide, blk, R)
+
+            elif btype == "bento_grid":
+                render_bento_grid(slide, blk, R)
 
             elif btype == "cta_banner":
                 _add_card(slide, 0.7, float(blk.get("y_in", 4.85)), 11.9, 1.85, NAVY)

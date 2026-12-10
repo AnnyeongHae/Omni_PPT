@@ -1,0 +1,54 @@
+meta:
+  title: "Omni_PPT v1.3.0 — SVG-to-DrawingML, 12-Col Bento & Corporate Templates"
+  audience: "executive"
+  theme: "vector_bento_v13"
+  decision_question: "v1.3.0이 SVG 네이티브 벡터 편집성, 12열 벤토 그리드, 기업 템플릿 비대상 보존을 충족하는가?"
+
+claims:
+  - claim_id: "vector_edit"
+    value: 100
+    unit: "%"
+    period: "v1.3.0"
+    source: "svg2ooxml a:custGeom"
+
+slides:
+  - slide_id: "s01_bento_vectors"
+    slide_type: "exec_summary"
+    kicker: "CHAMPION v1.3.0  ·  12-COLUMN BENTO + NATIVE SVG (a:custGeom)"
+    title: "12열 비대칭 벤토 그리드와 편집 가능한 네이티브 SVG 벡터 아이콘"
+    speaker_notes: "슬라이드 1: 7열+5열 상단과 4열×3 하단으로 구성된 12열 벤토 그리드에 5개의 네이티브 a:custGeom 벡터 아이콘을 삽입했습니다."
+    blocks:
+      - type: "bento_grid"
+        rows:
+          - - col_span: 7
+              dark: true
+              icon: "layers"
+              icon_color_mode: "brand_locked"
+              brand_hex: "C85A32"
+              title: "SVG-to-DrawingML 네이티브 벡터 ({{claim:vector_edit}} 경로 편집)"
+              body: "래스터 PNG가 아닌 p:sp/a:custGeom/a:pathLst 도형으로 컴파일합니다. 브랜드 로고는 고정 RGB를 유지하고 의미 아이콘은 a:schemeClr로 테마를 자동 추종합니다."
+            - col_span: 5
+              tint: true
+              icon: "shield"
+              icon_color_mode: "theme"
+              theme_color: "accent1"
+              title: "기업 템플릿 무손실 주입"
+              body: "허용 목록 밖 모든 파트의 압축 해제 바이트 SHA-256 해시를 비교해 마스터·애니메이션 변형 0건을 증명합니다."
+          - - col_span: 4
+              icon: "bolt"
+              icon_color_mode: "theme"
+              theme_color: "accent1"
+              title: "실제 바이너리 파트 캐시"
+              body: "슬라이드 XML 바이너리를 디스크에 저장해 무변경 파트를 실제 재사용합니다."
+            - col_span: 4
+              icon: "diamond"
+              icon_color_mode: "brand_locked"
+              brand_hex: "1E6F73"
+              title: "실측 CJK 폰트 메트릭스"
+              body: "Malgun Gothic 실제 글리프 폭으로 줄 수와 높이를 계산해 오버플로우를 차단합니다."
+            - col_span: 4
+              icon: "shield"
+              icon_color_mode: "theme"
+              theme_color: "accent1"
+              title: "미지원 SVG 필터 격리"
+              body: "필수 벡터 슬롯에서 filter/mask 감지 시 래스터 폴백 승격을 자동 차단합니다."
