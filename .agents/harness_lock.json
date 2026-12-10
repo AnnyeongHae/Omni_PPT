@@ -1,0 +1,12 @@
+{
+  "champion_version": "v5.5",
+  "locked": true,
+  "locked_at": "2026-12-10T12:19:41.863640+00:00",
+  "rules_digest": "1d7ec3974586aa27",
+  "locks_enabled": [
+    "workspace_lock",
+    "git_pre_commit",
+    "recency_breadcrumb",
+    "file_pinned_ssot"
+  ]
+}

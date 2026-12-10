@@ -1,0 +1,35 @@
+# Environment & Secrets (Never Commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.profiles/
+
+# Python & Astral uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# Web / Node / Systems
+node_modules/
+.next/
+target/
+*.rmeta
+
+# Ephemeral Agent Scratch & Logs
+scratch/
+logs/
+*.log
+
+# Private Local Knowledge Vault & Telemetry DBs (NEVER push to GitHub)
+docs/
+research/
+*.db
+*.sqlite*
+.agents/session_checkpoint.json
+.obsidian/

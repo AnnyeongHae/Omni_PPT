@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "project": "Omni_PPT",
+  "repository": "https://github.com/AnnyeongHae/Omni_PPT.git",
+  "upstream_ssot_policy": "dynamic_federation_only",
+  "source_root": "src/omni_ppt",
+  "active_champion": {
+    "version": "0.1.0",
+    "codename": "Zero-Token Gate Bootstrap & STE100 Foundation",
+    "promoted_at": "2026-12-10",
+    "ste100_score": 26,
+    "omnippt_bench_score_0_80": 80.0,
+    "mutation_recall_pct": 100.0,
+    "zero_token_gate_ratio_pct": 100.0
+  },
+  "promotion_policy": {
+    "min_score_delta": 5,
+    "max_regressions": 0,
+    "required_mutation_recall_pct": 100.0,
+    "max_l1_l3_gate_seconds": 10.0,
+    "require_zero_token_first": true
+  },
+  "champion_roadmap": [
+    {
+      "target_version": "0.1.0",
+      "stage": "Bootstrap",
+      "ste_range": "STE-71..73, STE-92",
+      "target_ste100_score": 26,
+      "focus": "Standalone repo, Agent Harness init, L1-L3 Zero-Token Gate & Mutation Bench"
+    },
+    {
+      "target_version": "0.2.0",
+      "stage": "Phase 1 — Gate & Surgical Core",
+      "ste_range": "STE-21, STE-27..28, STE-51..54, STE-61..65, STE-71..75",
+      "target_ste100_score": 49,
+      "focus": "Windows COM PDF text/font verification, XPath surgical OOXML patcher, Claim Ledger, Anti-Slop linter"
+    },
+    {
+      "target_version": "0.3.0",
+      "stage": "Phase 2 — Native Compiler & Template Induction",
+      "ste_range": "STE-01..20, STE-22..26, STE-31..35, STE-81..85",
+      "target_ste100_score": 83,
+      "focus": "Canonical DeckIR v1, PPTAgent-style Template Induction, native a:tbl/c:chart/mermaid2pptx/svg2ooxml, 3-Tier model router"
+    },
+    {
+      "target_version": "1.0.0",
+      "stage": "Phase 3 — SOTA-Beating PPT OS",
+      "ste_range": "STE-41..50, STE-76..78, STE-91..100",
+      "target_ste100_score": 97,
+      "focus": "Multi-turn Action API, slide DAG cache, 1080p VLM self-refinement, 20-deck OmniPPT-Bench surpassing academic & industry SOTA"
+    }
+  ]
+}

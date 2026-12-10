@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omni-ppt"
+version = "0.1.0"
+description = "Zero-Token First, SOTA-Targeting PowerPoint Automation, Surgical OOXML Manipulation & Verification Engine"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = [
+    "python-pptx>=1.0.0",
+    "lxml>=5.0.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+render = ["pymupdf>=1.24.0", "pillow>=10.0.0"]
+dev = ["pytest>=8.0.0", "ruff>=0.6.0"]
+
+[project.scripts]
+omni-ppt = "omni_ppt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

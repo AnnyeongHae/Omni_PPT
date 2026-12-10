@@ -1,0 +1,55 @@
+"""Omni_PPT CLI entrypoint (Zero-Token First)."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from omni_ppt.bench.runner import run_mutation_suite
+from omni_ppt.gates.zero_token_gate import evaluate_pptx
+
+
+def _find_registry() -> Path:
+    here = Path(__file__).resolve()
+    for parent in [here.parent.parent.parent, Path.cwd()]:
+        cand = parent / "harness" / "champion_registry.json"
+        if cand.exists():
+            return cand
+    return Path.cwd() / "harness" / "champion_registry.json"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="omni-ppt", description="Omni_PPT Zero-Token Automation & Verification CLI")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p_verify = sub.add_parser("verify", help="Run L1-L3 Zero-Token Verification Gate on a .pptx file")
+    p_verify.add_argument("pptx", help="Path to target .pptx file")
+    p_verify.add_argument("--audience", default="executive", choices=["senior", "executive", "technical"])
+
+    sub.add_parser("bench", help="Run OmniPPT-Bench Zero-Token Mutation & Baseline Suite")
+    sub.add_parser("champion", help="Show active Champion version and STE100 promotion roadmap")
+
+    args = parser.parse_args(argv)
+
+    if args.cmd == "verify":
+        report = evaluate_pptx(args.pptx, audience=args.audience)
+        print(json.dumps(report.to_dict(), ensure_ascii=False, indent=2))
+        return 0 if report.passed else 1
+
+    if args.cmd == "bench":
+        res = run_mutation_suite()
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0 if res["all_assertions_ok"] else 1
+
+    if args.cmd == "champion":
+        reg = _find_registry()
+        print(reg.read_text(encoding="utf-8"))
+        return 0
+
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
