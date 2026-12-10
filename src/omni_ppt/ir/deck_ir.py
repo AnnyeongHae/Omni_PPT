@@ -30,6 +30,9 @@ VALID_BLOCK_TYPES = {
     "mermaid_flow",
     "two_col_bullets",
     "editorial_split",
+    "full_bleed_hero",
+    "cutout_feature",
+    "device_mockup",
     "cta_banner",
 }
 

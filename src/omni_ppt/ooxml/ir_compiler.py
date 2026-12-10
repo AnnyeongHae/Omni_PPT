@@ -35,6 +35,8 @@ from omni_ppt.ooxml.native_showcase_builder import (
     _set_cjk_font,
 )
 
+from omni_ppt.ooxml.visual_layouts import render_cutout_feature, render_device_mockup, render_full_bleed_hero
+
 MERMAID_NODE_RE = re.compile(r"([A-Za-z0-9_]+)\[([^\]]+)\]")
 MERMAID_EDGE_RE = re.compile(r"([A-Za-z0-9_]+)(?:\[[^\]]+\])?\s*-->\s*(?=([A-Za-z0-9_]+))")
 
@@ -356,6 +358,15 @@ def compile_deck_ir(ir_or_path: dict[str, Any] | str | Path, output_pptx: str | 
                         rc = cap.text_frame.paragraphs[0].add_run()
                         rc.text = R(blk["caption"])
                         _set_cjk_font(rc, 11, bold=False, color=MUTED)
+
+            elif btype == "full_bleed_hero":
+                render_full_bleed_hero(slide, blk, R)
+
+            elif btype == "cutout_feature":
+                render_cutout_feature(slide, blk, R)
+
+            elif btype == "device_mockup":
+                render_device_mockup(slide, blk, R)
 
             elif btype == "cta_banner":
                 _add_card(slide, 0.7, float(blk.get("y_in", 4.85)), 11.9, 1.85, NAVY)
