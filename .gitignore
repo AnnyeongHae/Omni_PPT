@@ -25,6 +25,7 @@ target/
 scratch/
 logs/
 *.log
+asset_pool_cache/
 
 # Private Local Knowledge Vault & Telemetry DBs (NEVER push to GitHub)
 docs/

@@ -86,7 +86,11 @@ omni-ppt bench
 # 3. Verify any .pptx against L1-L3 Zero-Token Gate (0 tokens)
 omni-ppt verify path/to/deck.pptx --audience senior
 
-# 4. Run unit test suite
+# 4. Search & fetch 200,000+ free SVG icons into local Asset Pool (keyless, 0 tokens)
+omni-ppt search-icons analytics
+omni-ppt fetch-icon mdi:shield-check
+
+# 5. Run unit test suite
 pytest
 ```
 
