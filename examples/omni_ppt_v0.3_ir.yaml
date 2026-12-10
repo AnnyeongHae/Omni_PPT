@@ -1,0 +1,119 @@
+meta:
+  title: "Omni_PPT v0.3.0 — DeckIR & Mermaid Native Compilation"
+  audience: "technical"
+  decision_question: "Champion v0.3.0 엔진을 표준 PPT 자동화 컴파일러로 채택할 것인가?"
+
+claims:
+  - claim_id: "legacy_cap"
+    value: 16.7
+    unit: "%"
+    period: "v0.0"
+    source: "Capability Profiler"
+  - claim_id: "v03_cap"
+    value: 100
+    unit: "%"
+    period: "v0.3.0"
+    source: "Capability Profiler"
+  - claim_id: "ste_v03"
+    value: 83
+    unit: "점"
+    period: "2026-12"
+    source: "Champion Registry"
+
+slides:
+  - slide_id: "s01_cover"
+    slide_type: "cover"
+    kicker: "CHAMPION v0.3.0  ·  DECKIR + TEMPLATE INDUCTION"
+    title: "DeckIR YAML에서 100% 네이티브 PowerPoint로 직결 컴파일"
+    speaker_notes: "표지: 단일 DeckIR YAML 선언으로 네이티브 표, 차트, Mermaid 플로우를 0-토큰으로 컴파일합니다."
+    blocks:
+      - type: "rich_text"
+        segments:
+          - text: "코드 작성 없이 선언적 "
+          - text: "DeckIR v1 + Mermaid-to-DrawingML"
+            bold: true
+            accent: true
+          - text: "로 SOTA급 프레젠테이션을 컴파일합니다."
+        subtitle: "기존 HTML 평탄화({{claim:legacy_cap}}) 대비 네이티브 PowerPoint 기능 활용률 {{claim:v03_cap}} 달성 · STE100 {{claim:ste_v03}}"
+      - type: "kpi_group"
+        items:
+          - label: "Native Capability"
+            value: "{{claim:v03_cap}}"
+            sub: "12 / 12 OOXML 기능 축"
+          - label: "STE100 Maturity"
+            value: "{{claim:ste_v03}}"
+            sub: "v0.2.0(52점) 대비 +31점"
+          - label: "Compile Cost"
+            value: "0 Tokens"
+            sub: "로컬 결정론적 컴파일"
+
+  - slide_id: "s02_mermaid"
+    slide_type: "process_flow"
+    kicker: "MERMAID-TO-DRAWINGML  ·  ZERO-RASTER FLOWCHART"
+    title: "Mermaid 문법을 편집 가능한 네이티브 도형·커넥터로 자동 컴파일"
+    speaker_notes: "슬라이드 2: Mermaid flowchart LR 문법을 파싱해 래스터 이미지가 아닌 네이티브 도형과 화살표 커넥터로 생성했습니다."
+    blocks:
+      - type: "mermaid_flow"
+        mermaid: |
+          flowchart LR
+            A[DeckIR v1\nYAML 스키마 & Claim 검산] --> B[Template Induction\n레퍼런스 슬롯·테마 귀납] --> C[Native OOXML\n표·차트·Mermaid 컴파일] --> D[0-Token Gate\nL1-L3 검증 & COM PDF]
+        caption: "래스터 PNG 0장: 파워포인트에서 각 노드와 화살표 커넥터(p:cxnSp)의 위치·색상·텍스트를 직접 편집할 수 있습니다."
+
+  - slide_id: "s03_chart"
+    slide_type: "data_chart"
+    kicker: "CHAMPION SCOREBOARD  ·  NATIVE CHART (c:chart)"
+    title: "Champion 단계별 STE100 성숙도 추이 (v0.3.0 = 83점 달성)"
+    speaker_notes: "슬라이드 3: DeckIR에서 직접 컴파일된 임베디드 Excel 기반 네이티브 막대 차트입니다."
+    blocks:
+      - type: "chart"
+        y_max: 100
+        categories: ["v0.0 Legacy", "v0.1.0", "v0.2.0", "v0.3.0 (Now)", "v1.0.0 Goal"]
+        series:
+          - name: "STE100 성숙도 점수"
+            values: [18, 26, 52, 83, 97]
+        side_title: "v0.3.0 핵심 도약"
+        side_bullets:
+          - lead: "DeckIR v1: "
+            body: "YAML/JSON 단일 소스 + 0-토큰 스키마·산술 검증"
+          - lead: "Template Induction: "
+            body: "PPTAgent식 기존 .pptx 기능 유형·테마 자동 귀납"
+          - lead: "Mermaid 네이티브: "
+            body: "flowchart 문법을 편집 가능 DrawingML로 변환"
+          - lead: "3-Tier 라우터: "
+            body: "Astra 1회/덱, Sol 1회/슬라이드, 로컬 0-토큰 강제"
+
+  - slide_id: "s04_table"
+    slide_type: "comparison"
+    kicker: "3-TIER COST-BOUNDED ROUTING  ·  NATIVE TABLE (a:tbl)"
+    title: "역할별 3-Tier 모델 라우팅으로 LLM 토큰 비용 80% 이상 절감"
+    speaker_notes: "슬라이드 4: 결정론적 작업을 로컬 0-토큰으로 내리고 LLM 호출 상한을 코드로 강제합니다."
+    blocks:
+      - type: "table"
+        headers: ["티어 (Tier)", "담당 엔진 / 모델", "허용 호출 상한", "전담 작업"]
+        rows:
+          - ["Tier 1 (Architect)", "gpt-6.2-astra / Opus", "덱당 최대 1회", "SCQA 구조 설계 · 근거 충돌 해소"]
+          - ["Tier 2 (Specialist)", "gpt-6.2-sol / Flash", "수정 슬라이드당 1회", "평이한 문장 다듬기 · 발표자 노트"]
+          - ["Tier 3 (Local 0-Token)", "Omni_PPT Python", "무제한 (0 Tokens)", "IR 검증 · 템플릿 귀납 · 컴파일 · L1-L3 게이트"]
+
+  - slide_id: "s05_cta"
+    slide_type: "cta"
+    kicker: "NEXT MILESTONE  ·  CHAMPION v1.0.0 (SOTA-BEATING OS)"
+    title: "v1.0.0: 멀티턴 편집 캐시 & 20종 회귀 벤치마크로 SOTA 초월"
+    speaker_notes: "슬라이드 5: 다음 단계인 v1.0.0에서는 슬라이드 단위 DAG 증분 캐시와 20종 회귀 벤치마크를 완성합니다."
+    blocks:
+      - type: "kpi_group"
+        y_in: 1.85
+        items:
+          - label: "Next Target"
+            value: "v1.0.0"
+            sub: "STE100 97 / 100 목표"
+          - label: "Multi-Turn Cache"
+            value: ">= 90%"
+            sub: "1장 수정 시 N-1장 캐시 히트"
+          - label: "Benchmark Suite"
+            value: "20 Decks"
+            sub: "PPTAgent·DECKBench 초월 검증"
+      - type: "cta_banner"
+        y_in: 4.55
+        headline: "Omni_PPT v0.3.0 — Zero-Token First Native Presentation Compiler"
+        subline: "omni-ppt compile examples/omni_ppt_v0.3_ir.yaml  ·  https://github.com/AnnyeongHae/Omni_PPT"

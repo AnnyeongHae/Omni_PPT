@@ -10,8 +10,10 @@ from pathlib import Path
 from omni_ppt.bench.runner import run_mutation_suite
 from omni_ppt.gates.capability_profiler import profile_capabilities
 from omni_ppt.gates.zero_token_gate import evaluate_pptx
+from omni_ppt.ooxml.ir_compiler import compile_deck_ir
 from omni_ppt.ooxml.native_showcase_builder import build_showcase_deck
 from omni_ppt.ooxml.surgical_patcher import surgical_patch_pptx
+from omni_ppt.ooxml.template_induction import induce_template_manifest
 
 
 def _find_registry() -> Path:
@@ -42,6 +44,13 @@ def main(argv: list[str] | None = None) -> int:
     p_patch.add_argument("output_pptx")
     p_patch.add_argument("--ea-font", default=None)
 
+    p_compile = sub.add_parser("compile", help="Compile a DeckIR v1 YAML/JSON file into native .pptx (0-token)")
+    p_compile.add_argument("ir_yaml")
+    p_compile.add_argument("--out", default="examples/Omni_PPT_v0.3.0_DeckIR_Compiled.pptx")
+
+    p_induce = sub.add_parser("induce", help="Induce PPTAgent-style TemplateManifest JSON from an existing .pptx")
+    p_induce.add_argument("pptx")
+
     sub.add_parser("bench", help="Run OmniPPT-Bench Zero-Token Mutation & Baseline Suite")
     sub.add_parser("champion", help="Show active Champion version and STE100 promotion roadmap")
 
@@ -62,6 +71,16 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "patch":
         res = surgical_patch_pptx(args.input_pptx, args.output_pptx, enforce_ea_font=args.ea_font)
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.cmd == "compile":
+        res = compile_deck_ir(args.ir_yaml, args.out)
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.cmd == "induce":
+        res = induce_template_manifest(args.pptx)
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0
 

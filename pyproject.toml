@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "omni-ppt"
-version = "0.2.0"
+version = "0.3.0"
 description = "Zero-Token First, SOTA-Targeting PowerPoint Automation, Surgical OOXML Manipulation & Verification Engine"
 readme = "README.md"
 license = {text = "MIT"}

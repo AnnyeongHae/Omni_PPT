@@ -5,10 +5,10 @@
   "upstream_ssot_policy": "dynamic_federation_only",
   "source_root": "src/omni_ppt",
   "active_champion": {
-    "version": "0.2.0",
-    "codename": "Phase 1 — 12-Dim Capability Profiler, Surgical OOXML Patcher, Claim Ledger & Windows COM PDF Gate",
+    "version": "0.3.0",
+    "codename": "Phase 2 — DeckIR v1 Compiler, Mermaid-to-DrawingML, Template Induction & 3-Tier Router",
     "promoted_at": "2026-12-10",
-    "ste100_score": 52,
+    "ste100_score": 83,
     "omnippt_bench_score_0_80": 80.0,
     "native_capability_utilization_pct": 100.0,
     "mutation_recall_pct": 100.0,
